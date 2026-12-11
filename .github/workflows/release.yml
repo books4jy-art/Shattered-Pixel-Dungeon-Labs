@@ -1,0 +1,39 @@
+# Publishes SPD-Labs.apk as a GitHub release named after VERSION (e.g. v2.8).
+# Runs when SPD-Labs.apk, VERSION or NOTES.md changes on main, or by hand from the Actions tab.
+# An existing release keeps its file (only its notes are refreshed from NOTES.md), so raise VERSION for every update.
+name: Release SPD-Labs.apk
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - SPD-Labs.apk
+      - VERSION
+      - NOTES.md
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s SPD-Labs.apk
+          TAG="v$(tr -d '[:space:]' < VERSION)"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Only the notes are refreshed; the published APK is left as it is.
+            gh release edit "$TAG" --notes-file NOTES.md
+            echo "Release $TAG already exists; notes updated. Raise VERSION to publish a new build."
+            exit 0
+          fi
+          gh release create "$TAG" SPD-Labs.apk \
+            --target "$GITHUB_SHA" \
+            --title "SPD Labs $TAG" \
+            --notes-file NOTES.md
