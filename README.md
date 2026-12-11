@@ -118,6 +118,8 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
 ## Credits
 
+- **SPD Labs** by **[books4jy-art](https://github.com/books4jy-art)** (Sora), with help from Claude Code:
+  the Labs mod menu, launcher and module. Contributions are welcome: open an issue or a pull request.
 - **Shattered Pixel Dungeon** by **Evan Debenham** ([Shattered Pixel](https://shatteredpixel.com)): the
   game, its design, art, music and code, which SPD Labs runs inside and builds on. Original project:
   [00-evan/shattered-pixel-dungeon](https://github.com/00-evan/shattered-pixel-dungeon). Please support
